@@ -1,0 +1,49 @@
+[project]
+name = "doctorz-ai-workspace"
+version = "0.1.0"
+description = "DoctorZ.AI - Enterprise Multi-Tenant Clinical Intelligence Platform"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+  "libs/common",
+  "libs/proto",
+  "services/gateway",
+  "services/identity-service"
+]
+
+[dependency-groups]
+dev = [
+  "ruff>=0.8.0",
+  "mypy>=1.13.0",
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+  "httpx>=0.28.0",
+  "testcontainers[postgres]>=4.9.0",
+  "grpcio-tools>=1.68.0",
+  "pre-commit>=4.0.0",
+  "types-protobuf"
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["libs/proto/gen", "**/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "ASYNC", "N", "RUF"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+exclude = ["migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["doctorz_common.*", "app.logic.*"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["doctorz.*"]
+ignore_errors = true

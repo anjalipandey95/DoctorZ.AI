@@ -1,0 +1,5 @@
+node_modules
+dist
+.venv
+libs/proto/gen
+packages/graphql/src/generated
