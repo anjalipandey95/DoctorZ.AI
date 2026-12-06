@@ -6,6 +6,7 @@ requires-python = ">=3.12, <3.14"
 members = [
     "doctorz-ai-workspace",
     "doctorz-common",
+    "doctorz-proto",
 ]
 
 [[package]]
@@ -270,6 +271,21 @@ requires-dist = [
     { name = "redis", specifier = ">=5.2" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.0.30" },
     { name = "structlog", specifier = ">=24.4" },
+]
+
+[[package]]
+name = "doctorz-proto"
+version = "0.1.0"
+source = { editable = "libs/proto" }
+dependencies = [
+    { name = "grpcio" },
+    { name = "protobuf" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "grpcio", specifier = ">=1.68" },
+    { name = "protobuf", specifier = ">=5.27" },
 ]
 
 [[package]]

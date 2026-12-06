@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package doctorz.identity.v1;
+
+import "google/protobuf/timestamp.proto";
+
+service IdentityService {
+  rpc Ping(PingRequest) returns (PingResponse);
+}
+
+message PingRequest {
+  string message = 1; // max 100 chars, echoed back
+}
+
+message PingResponse {
+  string message = 1;                        // always "pong"
+  string service = 2;                        // "identity-service"
+  bool db_ok = 3;                            // SELECT 1 worked
+  google.protobuf.Timestamp server_time = 4; // UTC
+  string request_id = 5;                     // from x-request-id metadata
+  string echo = 6;                           // the request message
+}

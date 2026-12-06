@@ -8,7 +8,9 @@ dependencies = []
 [tool.uv.workspace]
 members = [
   "libs/common",
+  "libs/proto",
 ]
+
 
 [dependency-groups]
 dev = [
