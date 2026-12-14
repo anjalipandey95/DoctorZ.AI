@@ -9,6 +9,7 @@ dependencies = []
 members = [
   "libs/common",
   "libs/proto",
+  "services/identity-service",
 ]
 
 
