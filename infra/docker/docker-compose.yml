@@ -32,6 +32,21 @@ services:
     image: axllent/mailpit:latest
     ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
 
+  identity-service:
+    build:
+      context: ../..
+      dockerfile: services/identity-service/Dockerfile
+    env_file: ../../.env
+    environment:
+      SERVICE_NAME: identity-service
+      DATABASE_URL: postgresql+asyncpg://identity_app:identity_app_dev@postgres:5432/doctorz_ai
+      MIGRATION_DATABASE_URL: postgresql+asyncpg://doctorz_migrator:migrator_dev@postgres:5432/doctorz_ai
+      REDIS_URL: redis://redis:6379/0
+    ports: ["127.0.0.1:50051:50051", "127.0.0.1:9101:9101"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   pgdata: {}
   redisdata: {}
