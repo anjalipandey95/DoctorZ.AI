@@ -10,6 +10,7 @@ members = [
   "libs/common",
   "libs/proto",
   "services/identity-service",
+  "services/gateway",
 ]
 
 

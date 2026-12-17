@@ -46,7 +46,21 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-
+  gateway:
+    build:
+      context: ../..
+      dockerfile: services/gateway/Dockerfile
+    env_file: ../../.env
+    environment:
+      SERVICE_NAME: gateway
+      IDENTITY_SERVICE_ADDR: identity-service:50051
+      REDIS_URL: redis://redis:6379/0
+    ports: ["127.0.0.1:8000:8000", "127.0.0.1:9100:9100"]
+    depends_on:
+      identity-service:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 volumes:
   pgdata: {}
   redisdata: {}

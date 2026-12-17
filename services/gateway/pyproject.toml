@@ -1,0 +1,24 @@
+[project]
+name = "gateway"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "doctorz-common",
+  "doctorz-proto",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "strawberry-graphql[fastapi,cli]>=0.250",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+doctorz-common = { workspace = true }
+doctorz-proto = { workspace = true }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
