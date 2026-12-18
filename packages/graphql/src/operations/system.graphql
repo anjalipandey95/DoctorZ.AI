@@ -1,0 +1,17 @@
+query Ping($message: String!) {
+  ping(message: $message) {
+    message
+    service
+    dbOk
+    serverTime
+    requestId
+  }
+}
+
+query Health {
+  health {
+    status
+    service
+    version
+  }
+}

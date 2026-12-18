@@ -1,0 +1,24 @@
+"""Date with time (isoformat)"""
+scalar DateTime
+
+type Health {
+  status: String!
+  service: String!
+  version: String!
+}
+
+type PingResult {
+  message: String!
+  service: String!
+  dbOk: Boolean!
+  serverTime: DateTime!
+  requestId: String!
+}
+
+type Query {
+  """Is the gateway alive? Public."""
+  health: Health!
+
+  """Dev check: gateway -> identity-service -> Postgres."""
+  ping(message: String! = "ping"): PingResult!
+}
